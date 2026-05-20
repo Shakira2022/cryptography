@@ -1,0 +1,169 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(0.09 0.02 265);
+  --foreground: oklch(0.97 0.01 265);
+
+  --card: oklch(0.13 0.025 265);
+  --card-foreground: oklch(0.97 0.01 265);
+
+  --popover: oklch(0.13 0.025 265);
+  --popover-foreground: oklch(0.97 0.01 265);
+
+  --primary: oklch(0.72 0.19 195);
+  --primary-foreground: oklch(0.09 0.02 265);
+
+  --secondary: oklch(0.18 0.03 265);
+  --secondary-foreground: oklch(0.97 0.01 265);
+
+  --muted: oklch(0.16 0.025 265);
+  --muted-foreground: oklch(0.55 0.05 265);
+
+  --accent: oklch(0.72 0.19 195);
+  --accent-foreground: oklch(0.09 0.02 265);
+
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.97 0.01 265);
+
+  --border: oklch(0.22 0.03 265);
+  --input: oklch(0.18 0.03 265);
+  --ring: oklch(0.72 0.19 195);
+
+  --radius: 0.625rem;
+
+  /* Crypto-specific tokens */
+  --crypto-glow: oklch(0.72 0.19 195);
+  --crypto-panel: oklch(0.12 0.025 265);
+  --crypto-success: oklch(0.65 0.18 150);
+  --crypto-warning: oklch(0.75 0.18 80);
+
+  --sidebar: oklch(0.11 0.02 265);
+  --sidebar-foreground: oklch(0.97 0.01 265);
+  --sidebar-primary: oklch(0.72 0.19 195);
+  --sidebar-primary-foreground: oklch(0.09 0.02 265);
+  --sidebar-accent: oklch(0.18 0.03 265);
+  --sidebar-accent-foreground: oklch(0.97 0.01 265);
+  --sidebar-border: oklch(0.22 0.03 265);
+  --sidebar-ring: oklch(0.72 0.19 195);
+}
+
+@theme inline {
+  --font-sans: 'Inter', 'Inter Fallback';
+  --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback';
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-crypto-glow: var(--crypto-glow);
+  --color-crypto-panel: var(--crypto-panel);
+  --color-crypto-success: var(--crypto-success);
+  --color-crypto-warning: var(--crypto-warning);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Animated grid background */
+.grid-bg {
+  background-image:
+    linear-gradient(oklch(0.72 0.19 195 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.72 0.19 195 / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Glow effects */
+.glow-text {
+  text-shadow: 0 0 40px oklch(0.72 0.19 195 / 0.6);
+}
+
+.glow-border {
+  box-shadow: 0 0 0 1px oklch(0.72 0.19 195 / 0.4), 0 0 20px oklch(0.72 0.19 195 / 0.1);
+}
+
+.glow-border-strong {
+  box-shadow: 0 0 0 1px oklch(0.72 0.19 195 / 0.7), 0 0 30px oklch(0.72 0.19 195 / 0.2);
+}
+
+/* Code/terminal font */
+.font-code {
+  font-family: var(--font-mono);
+}
+
+/* Scanning line animation */
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.scan-line {
+  animation: scan 4s linear infinite;
+}
+
+/* Pulse glow */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Flicker animation for cipher text */
+@keyframes flicker {
+  0%, 95%, 100% { opacity: 1; }
+  96% { opacity: 0.4; }
+  97% { opacity: 1; }
+  98% { opacity: 0.6; }
+}
+
+.flicker {
+  animation: flicker 3s infinite;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(0.13 0.025 265);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.72 0.19 195 / 0.4);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.72 0.19 195 / 0.7);
+}
